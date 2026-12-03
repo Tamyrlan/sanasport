@@ -2,6 +2,16 @@
 const nav = document.querySelector(".nav");
 const storageKey = "sana-sport-content";
 
+document.querySelectorAll("a[href]").forEach((link) => {
+  const url = new URL(link.href, window.location.href);
+  if (url.origin !== window.location.origin) return;
+  if (!/\.html(?:$|[#?])/.test(url.pathname)) return;
+  url.pathname = url.pathname
+    .replace(/\/index\.html$/, "/")
+    .replace(/\.html$/, "/");
+  link.href = `${url.pathname}${url.search}${url.hash}`;
+});
+
 document.querySelectorAll(".topbar .social").forEach((social) => {
   social.innerHTML =
     '<a class="social__link social__link--whatsapp" href="https://wa.me/77000701036" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg aria-hidden="true"><use href="images/social-icons.svg#whatsapp"></use></svg></a><a class="social__link social__link--instagram" href="https://www.instagram.com/sanasportkz/" target="_blank" rel="noopener" aria-label="Открыть Instagram Sana Sport"><svg aria-hidden="true"><use href="images/social-icons.svg#instagram"></use></svg></a>';
@@ -29,7 +39,7 @@ function languageUrl(language) {
   url.hash = "";
   if (language === "kz") url.searchParams.set("lang", "kz");
   else url.searchParams.delete("lang");
-  return `${url.pathname.split("/").pop() || "index.html"}${url.search}${url.hash}`;
+  return `${url.pathname}${url.search}${url.hash}`;
 }
 
 function translateTextNodes(translations) {
@@ -107,7 +117,6 @@ function enableKazakhLanguage() {
     "Узнать больше →": "Көбірек білу →",
     "Читать новость": "Жаңалықты оқу",
     "Заказать товар": "Тауарға тапсырыс беру",
-    "Все товары": "Барлық тауарлар",
     "Одежда": "Киім",
     "Экипировка": "Жабдық",
     "Сувениры": "Кәдесыйлар",
@@ -157,8 +166,8 @@ function enableKazakhLanguage() {
     "Тхэквондо": "Таэквондо",
     "Выбрать": "Таңдау",
     "Sana Sport — семейный спортивный центр": "Sana Sport — отбасылық спорт орталығы",
-    "Sana Sport — Семейный": "Sana Sport — отбасылық",
-    "спортивный центр": "спорт орталығы",
+    "Sana Sport — ": "Sana Sport — ",
+    "Семейный спортивный центр": "отбасылық спорт орталығы",
     "Более 20 кружков спорта, творчества и образования": "Спорт, шығармашылық және білім бойынша 20-дан астам үйірме",
     "на 10 000 м². Один центр — весь день ребёнка.": "10 000 м² аумақта. Бір орталық — балаңыздың толық күні.",
     "Записаться на пробное занятие": "Сынақ сабағына жазылу",
@@ -310,7 +319,7 @@ function enableKazakhLanguage() {
   setText(".shop-heading .eyebrow", "SANA SHOP");
   setText(".shop-heading h1", "Sana Sport фирмалық тауарлары");
   setText(".shop-heading p", "Жаттығулар мен күнделікті өмірге арналған киім және аксессуарлар.");
-  setTextList(".shop-filter", ["Барлық тауарлар", "Балалар", "Киім", "Жабдық", "Кәдесыйлар"]);
+  setTextList(".shop-filter", ["Балалар", "Киім", "Жабдық", "Кәдесыйлар"]);
   setTextList(".shop-group__heading h2", ["Балалар", "Киім", "Жабдық", "Кәдесыйлар"]);
   document.querySelectorAll(".product-card").forEach((card) => {
     card.dataset.product = card.dataset.productKk;
@@ -395,7 +404,8 @@ function enableKazakhLanguage() {
     const url = new URL(link.href, window.location.href);
     if (url.origin === window.location.origin && /\.html$/.test(url.pathname)) {
       url.searchParams.set("lang", "kz");
-      link.href = `${url.pathname.split("/").pop()}${url.search}${url.hash}`;
+      const cleanPath = url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "/");
+      link.href = `${cleanPath}${url.search}${url.hash}`;
     }
   });
 }
@@ -490,7 +500,7 @@ function initializeFaq(selector) {
 initializeFaq("#faq");
 initializeFaq(".parents-faq");
 const defaultContent = {
-  heroTitle: "Sana Sport — Семейный\nспортивный центр",
+  heroTitle: "Sana Sport —\nСемейный спортивный центр",
   heroDescription:
     "Более 20 кружков спорта, творчества и образования\nна 10 000 м². Один центр — весь день ребёнка.",
   address: "г. Астана, ул. Кажымукана, 5",
@@ -499,18 +509,138 @@ const defaultContent = {
   aboutImage: "images/waitingzone.png",
 };
 
+const mobileMenuBackdrop = document.createElement("button");
+mobileMenuBackdrop.className = "mobile-menu-backdrop";
+mobileMenuBackdrop.type = "button";
+mobileMenuBackdrop.setAttribute("aria-label", "Закрыть меню");
+document.body.append(mobileMenuBackdrop);
+if (!nav.id) nav.id = "main-navigation";
+menuToggle.setAttribute("aria-controls", nav.id);
+
+const mobileMenuHeader = document.createElement("div");
+mobileMenuHeader.className = "mobile-menu__header";
+const mobileMenuLogo = document.querySelector(".header .logo").cloneNode(true);
+mobileMenuLogo.classList.add("mobile-menu__logo");
+const mobileMenuClose = document.createElement("button");
+mobileMenuClose.className = "mobile-menu__close";
+mobileMenuClose.type = "button";
+mobileMenuClose.setAttribute("aria-label", "Закрыть меню");
+mobileMenuClose.textContent = "×";
+mobileMenuHeader.append(mobileMenuLogo, mobileMenuClose);
+
+const mobileLanguageToggle = document.createElement("button");
+mobileLanguageToggle.className = "mobile-menu__language-toggle";
+mobileLanguageToggle.type = "button";
+mobileLanguageToggle.setAttribute("aria-expanded", "false");
+mobileLanguageToggle.innerHTML = `<span>◎ Язык</span><span>${activeLanguage === "kz" ? "Қазақша" : "Русский"}　›</span>`;
+
+const mobileLanguagePanel = document.createElement("div");
+mobileLanguagePanel.className = "mobile-menu__language-panel";
+mobileLanguagePanel.hidden = true;
+document.querySelectorAll(".topbar .languages a").forEach((languageLink) => {
+  const option = languageLink.cloneNode(true);
+  option.textContent = option.lang === "kk" ? "Қазақша" : "Русский";
+  mobileLanguagePanel.append(option);
+});
+
+const mobileMenuLinks = document.createElement("div");
+mobileMenuLinks.className = "mobile-menu__links";
+const aboutLink = document.createElement("a");
+aboutLink.className = "mobile-menu__only";
+aboutLink.href = "/#about";
+aboutLink.textContent = "О нас";
+const tariffsLink = document.createElement("a");
+tariffsLink.className = "mobile-menu__only";
+tariffsLink.href = "/tariffs/";
+tariffsLink.textContent = "Тарифы";
+const parentsLink = nav.querySelector('a[href*="parents"]');
+nav.insertBefore(aboutLink, parentsLink);
+nav.insertBefore(tariffsLink, parentsLink);
+Array.from(nav.querySelectorAll(":scope > a")).forEach((link) => {
+  mobileMenuLinks.append(link);
+});
+
+const mobileMenuAccount = document
+  .querySelector(".header__account")
+  .cloneNode(true);
+mobileMenuAccount.classList.add("mobile-menu__account");
+
+const topbar = document.querySelector(".topbar");
+const topbarSpans = Array.from(
+  topbar.querySelectorAll(".topbar__inner > span"),
+).filter((span) => !span.classList.contains("topbar__dot"));
+const mobileMenuContact = document.createElement("div");
+mobileMenuContact.className = "mobile-menu__contact";
+const topbarPhone = topbar.querySelector('.topbar__right > a[href^="tel:"]');
+if (topbarPhone) {
+  const phone = topbarPhone.cloneNode(true);
+  phone.removeAttribute("id");
+  const phoneIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const phoneIconUse = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "use",
+  );
+  phoneIcon.setAttribute("aria-hidden", "true");
+  phoneIconUse.setAttribute("href", "images/social-icons.svg#phone");
+  phoneIcon.append(phoneIconUse);
+  phone.prepend(phoneIcon);
+  mobileMenuContact.append(phone);
+}
+topbarSpans.forEach((detail) => {
+  const row = detail.cloneNode(true);
+  row.removeAttribute("id");
+  mobileMenuContact.append(row);
+});
+const menuTopbarSocial = topbar.querySelector(".topbar__right .social");
+if (menuTopbarSocial) mobileMenuContact.append(menuTopbarSocial.cloneNode(true));
+
+nav.replaceChildren(
+  mobileMenuHeader,
+  mobileLanguageToggle,
+  mobileLanguagePanel,
+  mobileMenuLinks,
+  mobileMenuAccount,
+  mobileMenuContact,
+);
+
+mobileMenuClose.addEventListener("click", closeMobileMenu);
+mobileMenuBackdrop.addEventListener("click", closeMobileMenu);
+mobileLanguageToggle.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("is-language-open");
+  mobileLanguagePanel.hidden = !isOpen;
+  mobileLanguageToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+function closeMobileMenu() {
+  const wasOpen = nav.classList.contains("is-open");
+  nav.classList.remove("is-open", "is-language-open");
+  mobileMenuBackdrop.classList.remove("is-open");
+  document.body.classList.remove("mobile-menu-open");
+  mobileLanguagePanel.hidden = true;
+  mobileLanguageToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Открыть меню");
+  if (wasOpen) menuToggle.focus();
+}
+
 menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("is-open");
+  const isOpen = !nav.classList.contains("is-open");
+  if (isOpen) nav.classList.add("is-open");
+  else closeMobileMenu();
+  mobileMenuBackdrop.classList.toggle("is-open", isOpen);
+  document.body.classList.toggle("mobile-menu-open", isOpen);
   menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+  if (isOpen) mobileMenuClose.focus();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    closeMobileMenu();
+  }
 });
 document
   .querySelectorAll(".nav a")
-  .forEach((link) => link.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Открыть меню");
-  }));
+  .forEach((link) => link.addEventListener("click", closeMobileMenu));
 
 document.querySelectorAll(".tab").forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -1040,22 +1170,18 @@ document.addEventListener("keydown", (event) => {
 });
 
 const shopFilters = document.querySelectorAll(".shop-filter");
-const shopGroups = document.querySelectorAll(".shop-group");
 const productCards = document.querySelectorAll(".product-card");
 const shopModal = document.querySelector("#shop-modal");
 const shopModalDescription = document.querySelector(".shop-modal__content p");
 const defaultShopModalDescription = shopModalDescription?.textContent ?? "";
 shopFilters.forEach((filter) => {
   filter.addEventListener("click", () => {
-    shopFilters.forEach((item) => item.classList.remove("is-active"));
-    filter.classList.add("is-active");
     const category = filter.dataset.shopFilter;
-    shopGroups.forEach((group) =>
-      group.classList.toggle(
-        "is-hidden",
-        category !== "all" && group.dataset.shopGroup !== category,
-      ),
-    );
+    const group = document.getElementById(`shop-group-${category}`);
+    if (!group) {
+      throw new Error(`Sana Shop category section not found: ${category}`);
+    }
+    group.scrollIntoView({ behavior: "auto", block: "start" });
   });
 });
 
@@ -1473,7 +1599,7 @@ mapSearchButton?.addEventListener("click", () => {
   if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
 
   const revealSelector = [
-    "main > section:not(.shop-catalog):not(.guests-gallery)",
+    "main > section:not(.shop-catalog):not(.guests-gallery):not(.hero-shell)",
     "footer.footer",
     ".direction-card",
     ".trainer-grid article",
@@ -1527,77 +1653,138 @@ mapSearchButton?.addEventListener("click", () => {
   revealTargets.forEach((element) => observer.observe(element));
 })();
 
-(function setupStatsCounters() {
-  const stats = document.querySelector(".stats");
-  if (!stats) return;
+(function setupHeroEntrance() {
+  const hero = document.querySelector(".hero-shell");
+  if (!hero) return;
 
-  const counters = [...stats.querySelectorAll("[data-count-to]")].map((element) => {
-    const target = Number(element.dataset.countTo);
+  const background = hero.querySelector(".visual--building img");
+  const texts = [...hero.querySelectorAll('[data-anim="text"]')];
+  const cards = [...hero.querySelectorAll(".stat")];
+  const hint = hero.querySelector(".hero__scroll-hint");
+  if (!background || !texts.length || !cards.length) return;
 
-    return {
-      element,
-      target,
-      suffix: element.dataset.countSuffix || "",
-      formatter: new Intl.NumberFormat("ru-RU", {
-        useGrouping: element.hasAttribute("data-count-grouped"),
-      }),
-    };
-  });
+  const counters = cards
+    .map((card) => {
+      const element = card.querySelector("[data-count-to]");
+      if (!element) return null;
+
+      return {
+        card,
+        element,
+        target: Number(element.dataset.countTo),
+        suffix: element.dataset.countSuffix || "",
+      };
+    })
+    .filter(Boolean);
+
+  const format = (value) =>
+    String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
   const showFinalValues = () => {
-    counters.forEach(({ element, target, suffix, formatter }) => {
-      element.textContent = `${formatter.format(target)}${suffix}`;
+    counters.forEach(({ element, target, suffix }) => {
+      element.textContent = `${format(target)}${suffix}`;
     });
   };
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  if (prefersReducedMotion || !counters.length) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     showFinalValues();
     return;
   }
 
-  stats.classList.add("stats--animated");
+  hero.classList.add("hero-motion-ready");
 
-  const startCounters = () => {
-    counters.forEach(({ element, target, suffix, formatter }, index) => {
-      const card = element.parentElement;
-      const duration = 2200;
-      const delay = index * 900;
+  const count = (element, target, suffix, duration) => {
+    const startTime = performance.now();
+    element.textContent = `0${suffix}`;
 
-      window.setTimeout(() => {
-        card.classList.add("is-stats-revealed");
-        const startTime = performance.now();
+    const update = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const easedProgress = 1 - (1 - progress) ** 3;
+      element.textContent = `${format(target * easedProgress)}${suffix}`;
 
-        const update = (now) => {
-          const progress = Math.min(Math.max((now - startTime) / duration, 0), 1);
-          const easedProgress = 1 - (1 - progress) ** 3;
-          const value = Math.round(target * easedProgress);
+      if (progress < 1) window.requestAnimationFrame(update);
+    };
 
-          element.textContent = `${formatter.format(value)}${suffix}`;
+    window.requestAnimationFrame(update);
+  };
 
-          if (progress < 1) window.requestAnimationFrame(update);
-        };
+  let hasPlayed = false;
+  const play = () => {
+    if (hasPlayed) return;
+    hasPlayed = true;
 
-        window.requestAnimationFrame(update);
-      }, delay);
+    background.animate(
+      [
+        { transform: "translateY(-50%) scale(1.3)", offset: 0 },
+        {
+          transform: "translateY(0) scale(1.3)",
+          offset: 0.5,
+          easing: "cubic-bezier(.3,0,.2,1)",
+        },
+        { transform: "translateY(0) scale(1)", offset: 1 },
+      ],
+      {
+        duration: 3120,
+        easing: "cubic-bezier(.22,.61,.36,1)",
+        fill: "forwards",
+      },
+    );
+
+    texts.forEach((element, index) => {
+      element.animate(
+        [
+          { opacity: 0, transform: "translateY(14px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        {
+          duration: 720,
+          delay: 1560 + index * 180,
+          easing: "ease-out",
+          fill: "forwards",
+        },
+      );
     });
+
+    counters.forEach(({ card, element, target, suffix }, index) => {
+      const delay = 2760 + index * 540;
+      card.animate(
+        [
+          { opacity: 0, transform: "translateY(40px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        {
+          duration: 720,
+          delay,
+          easing: "cubic-bezier(.22,.61,.36,1)",
+          fill: "forwards",
+        },
+      );
+      window.setTimeout(() => count(element, target, suffix, 1680), delay);
+    });
+
+    if (hint) {
+      const hintAnimation = hint.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: 480, delay: 720, easing: "ease-out", fill: "forwards" },
+      );
+      hintAnimation.onfinish = () => {
+        hint.style.visibility = "hidden";
+      };
+    }
   };
 
   if (!("IntersectionObserver" in window)) {
-    startCounters();
+    play();
     return;
   }
 
   const observer = new IntersectionObserver(
     (entries, currentObserver) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
-      startCounters();
       currentObserver.disconnect();
+      play();
     },
-    { threshold: 0.15 },
+    { threshold: 0.4 },
   );
-
-  observer.observe(stats);
+  observer.observe(hero);
 })();
