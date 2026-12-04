@@ -532,7 +532,7 @@ const mobileLanguageToggle = document.createElement("button");
 mobileLanguageToggle.className = "mobile-menu__language-toggle";
 mobileLanguageToggle.type = "button";
 mobileLanguageToggle.setAttribute("aria-expanded", "false");
-mobileLanguageToggle.innerHTML = `<span>◎ Язык</span><span>${activeLanguage === "kz" ? "Қазақша" : "Русский"}　›</span>`;
+mobileLanguageToggle.innerHTML = `<span class="mobile-menu__language-label"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18M5.2 7.5h13.6M5.2 16.5h13.6"></path></svg><span>Язык</span></span><span class="mobile-menu__language-current">${activeLanguage === "kz" ? "Қазақша" : "Русский"}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></span>`;
 
 const mobileLanguagePanel = document.createElement("div");
 mobileLanguagePanel.className = "mobile-menu__language-panel";
@@ -602,6 +602,20 @@ nav.replaceChildren(
   mobileMenuAccount,
   mobileMenuContact,
 );
+
+const mobileMenuParent = nav.parentElement;
+const mobileMenuNextSibling = nav.nextSibling;
+function syncMobileMenuLocation() {
+  const isMobile = window.matchMedia("(max-width: 700px)").matches;
+  if (isMobile && nav.parentElement !== document.body) {
+    document.body.append(nav);
+  } else if (!isMobile && nav.parentElement === document.body) {
+    closeMobileMenu();
+    mobileMenuParent.insertBefore(nav, mobileMenuNextSibling);
+  }
+}
+syncMobileMenuLocation();
+window.addEventListener("resize", syncMobileMenuLocation);
 
 mobileMenuClose.addEventListener("click", closeMobileMenu);
 mobileMenuBackdrop.addEventListener("click", closeMobileMenu);
@@ -1595,6 +1609,7 @@ mapSearchButton?.addEventListener("click", () => {
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+  const mobileViewport = window.matchMedia("(max-width: 700px)");
 
   if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
 
@@ -1633,6 +1648,19 @@ mapSearchButton?.addEventListener("click", () => {
         `${Math.min(siblingIndex, 4) * 70}ms`,
       );
     }
+  });
+
+  if (mobileViewport.matches) {
+    revealTargets.forEach((element) => {
+      element.classList.add("is-revealed");
+    });
+  }
+
+  mobileViewport.addEventListener("change", (event) => {
+    if (!event.matches) return;
+    revealTargets.forEach((element) => {
+      element.classList.add("is-revealed");
+    });
   });
 
   const observer = new IntersectionObserver(
@@ -1713,18 +1741,29 @@ mapSearchButton?.addEventListener("click", () => {
     if (hasPlayed) return;
     hasPlayed = true;
 
+    const isMobile = window.matchMedia("(max-width: 700px)").matches;
     background.animate(
-      [
-        { transform: "translateY(-50%) scale(1.3)", offset: 0 },
-        {
-          transform: "translateY(0) scale(1.3)",
-          offset: 0.5,
-          easing: "cubic-bezier(.3,0,.2,1)",
-        },
-        { transform: "translateY(0) scale(1)", offset: 1 },
-      ],
+      isMobile
+        ? [
+            { transform: "translateY(-3%) scale(1.3)", offset: 0 },
+            {
+              transform: "translateY(-2%) scale(1.15)",
+              offset: 0.5,
+              easing: "cubic-bezier(.3,0,.2,1)",
+            },
+            { transform: "translateY(0) scale(1)", offset: 1 },
+          ]
+        : [
+            { transform: "translateY(-8%) scale(1.3)", offset: 0 },
+            {
+              transform: "translateY(0) scale(1.3)",
+              offset: 0.5,
+              easing: "cubic-bezier(.3,0,.2,1)",
+            },
+            { transform: "translateY(0) scale(1)", offset: 1 },
+          ],
       {
-        duration: 3120,
+        duration: 3600,
         easing: "cubic-bezier(.22,.61,.36,1)",
         fill: "forwards",
       },
