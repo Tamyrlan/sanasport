@@ -14,7 +14,7 @@ document.querySelectorAll("a[href]").forEach((link) => {
 
 document.querySelectorAll(".topbar .social").forEach((social) => {
   social.innerHTML =
-    '<a class="social__link social__link--whatsapp" href="https://wa.me/77000701036" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg aria-hidden="true"><use href="images/social-icons.svg#whatsapp"></use></svg></a><a class="social__link social__link--instagram" href="https://www.instagram.com/sanasportkz/" target="_blank" rel="noopener" aria-label="Открыть Instagram Sana Sport"><svg aria-hidden="true"><use href="images/social-icons.svg#instagram"></use></svg></a>';
+    '<a class="social__link social__link--whatsapp" href="https://wa.me/77000701036" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg aria-hidden="true"><use href="images/social-icons.svg#whatsapp"></use></svg></a><a class="social__link social__link--instagram" href="https://www.instagram.com/sanasportkz/" target="_blank" rel="noopener" aria-label="Открыть Instagram Sana Sport"><svg aria-hidden="true"><use href="images/social-icons.svg#instagram"></use></svg></a>';
 });
 
 const contactDetails = document.querySelector(".contacts-copy dl");
@@ -28,7 +28,7 @@ if (contactDetails && topbarSocial) {
 
 document.querySelectorAll(".footer-social").forEach((social) => {
   social.innerHTML =
-    '<a class="social__link social__link--whatsapp" href="https://wa.me/77000701036" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg aria-hidden="true"><use href="images/social-icons.svg#whatsapp"></use></svg></a><a class="social__link social__link--instagram" href="https://www.instagram.com/sanasportkz/" target="_blank" rel="noopener" aria-label="Открыть Instagram Sana Sport"><svg aria-hidden="true"><use href="images/social-icons.svg#instagram"></use></svg></a><a class="footer-social__phone" href="tel:+77470947211" aria-label="Позвонить по номеру +7 (747) 094 72 11"><svg aria-hidden="true"><use href="images/social-icons.svg#phone"></use></svg><span>+7 (747) 094 72 11</span></a>';
+    '<a class="social__link social__link--whatsapp" href="https://wa.me/77000701036" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg aria-hidden="true"><use href="images/social-icons.svg#whatsapp"></use></svg></a><a class="social__link social__link--instagram" href="https://www.instagram.com/sanasportkz/" target="_blank" rel="noopener" aria-label="Открыть Instagram Sana Sport"><svg aria-hidden="true"><use href="images/social-icons.svg#instagram"></use></svg></a><a class="footer-social__phone" href="tel:+77470947211" aria-label="Позвонить по номеру +7 (747) 094 72 11"><svg aria-hidden="true"><use href="images/social-icons.svg#phone"></use></svg><span>+7 (747) 094 72 11</span></a>';
 });
 
 const languageQuery = new URLSearchParams(window.location.search).get("lang");
@@ -86,7 +86,7 @@ function enableKazakhLanguage() {
     "Аренда": "Жалға алу",
     "Новости": "Жаңалықтар",
     "Гости": "Қонақтар",
-    "Гости Sana Sport": "Sana Sport қонақтары",
+    "Гости Sana Sport": "Sana Sport қонақтары",
     "Контакты": "Байланыс",
     "Личный кабинет": "Жеке кабинет",
     "Главная": "Басты бет",
@@ -136,8 +136,8 @@ function enableKazakhLanguage() {
     "Подробнее об аренде": "Жалға алу туралы толығырақ",
     "Найти": "Табу",
     "Открыть в Яндекс.Картах ↗": "Яндекс.Карталарда ашу ↗",
-    "Фирменный мерч Sana Sport": "Sana Sport фирмалық мерчі",
-    "Что происходит в Sana Sport": "Sana Sport-та не болып жатыр",
+    "Фирменный мерч Sana Sport": "Sana Sport фирмалық мерчі",
+    "Что происходит в Sana Sport": "Sana Sport-та не болып жатыр",
     "Более 20 кружков и секций": "20-дан астам үйірме мен секция",
     "Рисование": "Сурет салу",
     "Жас аспаз": "Жас аспаз",
@@ -165,11 +165,11 @@ function enableKazakhLanguage() {
     "Муай-тай": "Муай-тай",
     "Тхэквондо": "Таэквондо",
     "Выбрать": "Таңдау",
-    "Sana Sport — семейный спортивный центр": "Sana Sport — отбасылық спорт орталығы",
-    "Sana Sport — ": "Sana Sport — ",
+    "Sana Sport — семейный спортивный центр": "Sana Sport — отбасылық спорт орталығы",
+    "Sana Sport — ": "Sana Sport — ",
     "Семейный спортивный центр": "отбасылық спорт орталығы",
     "Более 20 кружков спорта, творчества и образования": "Спорт, шығармашылық және білім бойынша 20-дан астам үйірме",
-    "на 10 000 м². Один центр — весь день ребёнка.": "10 000 м² аумақта. Бір орталық — балаңыздың толық күні.",
+    "на 10 000 м². Один центр — весь день ребёнка.": "10 000 м² аумақта. Бір орталық — балаңыздың толық күні.",
     "Записаться на пробное занятие": "Сынақ сабағына жазылу",
     "Купить абонемент": "Абонемент сатып алу",
     "мест для детей": "балаларға арналған орын",
@@ -178,7 +178,7 @@ function enableKazakhLanguage() {
     "направлений спорта": "спорт бағыты",
     "направлений творчества": "шығармашылық бағыты",
     "Комфортная и безопасная среда": "Жайлы әрі қауіпсіз орта",
-    "Sana Sport — флагман среди спорткомплексов Астаны. Эргономичный дизайн, продуманная инфраструктура и лучшие технологии — полный комфорт для ребёнка на всех 10 000 м² центра.": "Sana Sport — Астана спорт кешендерінің көшбасшысы. Эргономикалық дизайн, ойластырылған инфрақұрылым және үздік технологиялар баланың орталықтағы 10 000 м² аумақта өзін жайлы сезінуіне жағдай жасайды.",
+    "Sana Sport — флагман среди спорткомплексов Астаны. Эргономичный дизайн, продуманная инфраструктура и лучшие технологии — полный комфорт для ребёнка на всех 10 000 м² центра.": "Sana Sport — Астана спорт кешендерінің көшбасшысы. Эргономикалық дизайн, ойластырылған инфрақұрылым және үздік технологиялар баланың орталықтағы 10 000 м² аумақта өзін жайлы сезінуіне жағдай жасайды.",
     "Дети учатся находить радость в движении и здоровом образе жизни: командные игры, единоборства, настольный теннис.": "Балалар қимыл-қозғалыс пен салауатты өмір салтынан қуаныш табуды үйренеді: командалық ойындар, жекпе-жек және үстел теннисі.",
     "Возможность открыть в себе новое: рисование, музыка, хореография, робототехника.": "Өзіңізден жаңа қыр ашуға мүмкіндік: сурет, музыка, хореография және робототехника.",
     "Знания и навыки, которые помогают расти: языки, подготовка к школе, продлёнка.": "Өсуге көмектесетін білім мен дағдылар: тілдер, мектепке даярлық және ұзартылған күн тобы.",
@@ -201,7 +201,7 @@ function enableKazakhLanguage() {
     "На каких языках проходят занятия?": "Сабақтар қай тілдерде өтеді?",
     "Занятия проходят на русском и казахском языках.": "Сабақтар орыс және қазақ тілдерінде өтеді.",
     "Вы государственная организация?": "Сіздер мемлекеттік ұйымсыздар ма?",
-    "Sana Sport — частный семейный спортивный центр.": "Sana Sport — жекеменшік отбасылық спорт орталығы.",
+    "Sana Sport — частный семейный спортивный центр.": "Sana Sport — жекеменшік отбасылық спорт орталығы.",
     "Получите бесплатный": "Тегін",
     "пробный урок": "сынақ сабағын алыңыз",
     "Оставьте контакты — вам перезвонят и подберут": "Байланыс деректеріңізді қалдырыңыз — сізге хабарласып,",
@@ -232,7 +232,7 @@ function enableKazakhLanguage() {
   // Page-specific copy is set by selectors so text split by <br> and modal
   // data attributes are translated as well.
   setText(".tariffs-heading .eyebrow", "ТАРИФТЕР");
-  setText(".tariffs-heading h1", "Sana Sport абонементтері");
+  setText(".tariffs-heading h1", "Sana Sport абонементтері");
   setText(".tariffs-heading p", "Ай сайынғы төлем, ауру кезінде абонементті тоқтату және бірнеше бағытқа жазылғанда жеңілдік.");
   setTextList(".tariff-card h2", ["Командалық спорт түрлері", "Жекпе-жек / бокс", "Үстел теннисі", "Шығармашылық", "Хореография", "Білім беру"]);
   setTextList(".tariff-card__button", Array(6).fill("Рәсімдеу"));
@@ -242,9 +242,9 @@ function enableKazakhLanguage() {
 
   setText(".parents-heading .eyebrow", "АТА-АНАЛАРҒА");
   setText(".parents-heading h1", "Ата-аналарға арналған кеңестер");
-  setText(".parents-heading p", "Sana Sport дене белсенділігі мен салауатты өмір салтын қолдауға арналған спорт бағыттары және ата-аналарға пайдалы кеңестер ұсынады.");
+  setText(".parents-heading p", "Sana Sport дене белсенділігі мен салауатты өмір салтын қолдауға арналған спорт бағыттары және ата-аналарға пайдалы кеңестер ұсынады.");
   const kazakhParentArticles = [
-    ["Ересектерге арналған секциялар", "Sana Sport-тағы ересектер спорты — денсаулық, сергектік және жақсы көңіл күйге арналған жаттығулар.", "Sana Sport-тағы ересектер спорты — денсаулық, сергектік және жақсы көңіл күйге арналған жаттығулар. Өзіңізге ыңғайлы форматты таңдаңыз: жеке немесе топпен."],
+    ["Ересектерге арналған секциялар", "Sana Sport-тағы ересектер спорты — денсаулық, сергектік және жақсы көңіл күйге арналған жаттығулар.", "Sana Sport-тағы ересектер спорты — денсаулық, сергектік және жақсы көңіл күйге арналған жаттығулар. Өзіңізге ыңғайлы форматты таңдаңыз: жеке немесе топпен."],
     ["Жас спортшының дербестігін тәрбиелеу", "Спорт психологы Михаил Боттиннің жас спортшының дербестігі, мотивациясы және қолдауы туралы дәрісі.", "Спорт психологы Михаил Боттин жас спортшының дербестігін тәрбиелеу, мотивацияны сақтау және нәтижеге жету жолындағы қолдау туралы әңгімелейді."],
     ["Спортшы өміріндегі тамақтану", "Клиникалық нутрициолог Альфия Большепаваның спортшы өміріндегі тамақтану және қалпына келу туралы дәрісі.", "Клиникалық нутрициолог Альфия Большепава спортшы өміріндегі теңгерімді тамақтану мен жаттығудан кейінгі қалпына келу жайлы кеңес береді."],
     ["Залдарды жалға алу", "Жеке мақсаттар, жаттығулар және іс-шаралар үшін әртүрлі көлемдегі залдарды жалға ала аласыз.", "Жеке мақсаттар, жаттығулар және іс-шаралар үшін әртүрлі көлемдегі залдарды жалға ала аласыз. Шарттар туралы толығырақ жалға алу бетінен біліңіз."],
@@ -265,7 +265,7 @@ function enableKazakhLanguage() {
   setTextList(".reminder-grid p", ["Ауыстыратын аяқ киім, бағытқа сай киім және сабақ басталардан 10 минут бұрын келу.", "Абонементті ауру кезінде анықтамамен айына 14 күнге дейін тоқтатуға болады.", "Орталық аумағында кіру жүйесі, бейнебақылау және медициналық пункт бар."]);
   setText(".parents-faq > h2", "Сұрақ-жауап");
   setLeadingTextList(".parents-faq summary", ["Балалар үйірмелері мен секциялары ересектерге арналған сабақтармен бір уақытта өте ме?", "Сабақтарға арнайы жабдық керек пе?", "Тегін сынақ сабағы бар ма?", "Сабақтар қай тілдерде өтеді?", "Сіздер мемлекеттік ұйымсыздар ма?"]);
-  setTextList(".parents-faq details p", ["Иә, кесте залдар мен уақытқа бөлінген — балалар мен ересектер алаңдарда кездеспейді.", "Алғашқы сабақта барлық қажетті жабдықты орталық ұсынады.", "Иә, өтінім қалдырыңыз, әкімші сізге ыңғайлы бағытты таңдап береді.", "Сабақтар орыс және қазақ тілдерінде өтеді.", "Sana Sport — жекеменшік отбасылық спорт орталығы."]);
+  setTextList(".parents-faq details p", ["Иә, кесте залдар мен уақытқа бөлінген — балалар мен ересектер алаңдарда кездеспейді.", "Алғашқы сабақта барлық қажетті жабдықты орталық ұсынады.", "Иә, өтінім қалдырыңыз, әкімші сізге ыңғайлы бағытты таңдап береді.", "Сабақтар орыс және қазақ тілдерінде өтеді.", "Sana Sport — жекеменшік отбасылық спорт орталығы."]);
   setText(".parents-cta h2", "Сұрақтарыңыз қалды ма?");
   setText(".parents-cta .button", "Әкімшімен байланысу");
   setText(".parent-modal__content small", "АТА-АНАЛАРҒА ПАЙДАЛЫ");
@@ -273,7 +273,7 @@ function enableKazakhLanguage() {
 
   setText(".rental-heading .eyebrow", "СЕРІКТЕСТІК");
   setText(".rental-heading h1", "Жалға алу және серіктестік");
-  setText(".rental-heading p", "Sana Sport-та біз өзара пайдалы серіктестікті жоғары бағалаймыз және денсаулықты, фитнесті және шығармашылықты дамытуға бағытталған серіктестік түрлерін қарастыруға дайынбыз.");
+  setText(".rental-heading p", "Sana Sport-та біз өзара пайдалы серіктестікті жоғары бағалаймыз және денсаулықты, фитнесті және шығармашылықты дамытуға бағытталған серіктестік түрлерін қарастыруға дайынбыз.");
   setTextList(".rental-option h2", ["Алаң мен залдарды жалға алу", "Корпоративтік ұсыныстар", "Жарнама орналастыру"]);
   setTextList(".rental-option p", ["Жаттығуларға, іс-шараларға және жеке мақсаттарға арналған әртүрлі көлемдегі залдар — сағаттық жалға алу.", "Компания командалары мен қызметкерлеріне арналған спорт форматтары.", "Кешен аумағындағы адам көп жүретін жарнама орындары."]);
   setText(".rental-cta h2", "Бірге жұмыс істеуге қалай қарайсыз?");
@@ -281,16 +281,16 @@ function enableKazakhLanguage() {
   setText(".rental-cta .button", "Жалға алуға өтінім қалдыру");
 
   setText(".news-heading .eyebrow", "ЖАҢАЛЫҚТАР");
-  setText(".news-heading h1", "Sana Sport-та не болып жатыр");
+  setText(".news-heading h1", "Sana Sport-та не болып жатыр");
   setText(".news-heading p", "Турнирлер, жаңа залдардың ашылуы, акциялар және секцияларға қабылдау.");
   const kazakhNews = [
-    ["Sana Sport Grizzlies U17 Қазақстанды Түркиядағы халықаралық турнирде таныстырады!", "2026 жылғы 8 қыркүйек", "2026 жылғы 8–11 қыркүйек аралығында Sana Sport Grizzlies U17 командасы Түркияның Алания қаласында өтетін EVOQ Challenge Cup халықаралық турниріне қатысады.", "2026 жылғы 8–11 қыркүйек аралығында Sana Sport Grizzlies U17 командасы Түркияның Алания қаласында өтетін EVOQ Challenge Cup халықаралық турниріне қатысады. Командаға сенімді ойын мен үлкен жеңістер тілейміз!"],
-    ["«Болашақ ойындары» — киберспорт баскетболмен тоғысқанда!", "2026 жылғы 6 қыркүйек", "Sana Sport-та киберспортты, жастарды және нағыз баскетболды біріктірген «Болашақ ойындары» / Hybrid Basketball Cup ерекше турнирі өтті!", "Sana Sport-та киберспортты, жастарды және нағыз баскетболды біріктірген «Болашақ ойындары» / Hybrid Basketball Cup ерекше турнирі өтті! Бұл жарқын матчтар, жаңа таныстықтар және командалық жігерге толы күн болды."],
-    ["Sana Sport — үстел теннисіндегі жаңа жеңіс!", "2026 жылғы 6 қыркүйек", "Үстел теннисінен ЦСИЮ №9 чемпионатында Sana Sport тәрбиеленушісі Сердяк На үздік нәтиже көрсетіп, 1-орын иеленді.", "Үстел теннисінен ЦСИЮ №9 чемпионатында Sana Sport тәрбиеленушісі Сердяк На үздік нәтиже көрсетіп, ДЮСШ спортшылары арасында 1-орын иеленді! Чемпионымыз бен жаттықтырушыларды құттықтаймыз."],
+    ["Sana Sport Grizzlies U17 Қазақстанды Түркиядағы халықаралық турнирде таныстырады!", "2026 жылғы 8 қыркүйек", "2026 жылғы 8–11 қыркүйек аралығында Sana Sport Grizzlies U17 командасы Түркияның Алания қаласында өтетін EVOQ Challenge Cup халықаралық турниріне қатысады.", "2026 жылғы 8–11 қыркүйек аралығында Sana Sport Grizzlies U17 командасы Түркияның Алания қаласында өтетін EVOQ Challenge Cup халықаралық турниріне қатысады. Командаға сенімді ойын мен үлкен жеңістер тілейміз!"],
+    ["«Болашақ ойындары» — киберспорт баскетболмен тоғысқанда!", "2026 жылғы 6 қыркүйек", "Sana Sport-та киберспортты, жастарды және нағыз баскетболды біріктірген «Болашақ ойындары» / Hybrid Basketball Cup ерекше турнирі өтті!", "Sana Sport-та киберспортты, жастарды және нағыз баскетболды біріктірген «Болашақ ойындары» / Hybrid Basketball Cup ерекше турнирі өтті! Бұл жарқын матчтар, жаңа таныстықтар және командалық жігерге толы күн болды."],
+    ["Sana Sport — үстел теннисіндегі жаңа жеңіс!", "2026 жылғы 6 қыркүйек", "Үстел теннисінен ЦСИЮ №9 чемпионатында Sana Sport тәрбиеленушісі Сердяк На үздік нәтиже көрсетіп, 1-орын иеленді.", "Үстел теннисінен ЦСИЮ №9 чемпионатында Sana Sport тәрбиеленушісі Сердяк На үздік нәтиже көрсетіп, ДЮСШ спортшылары арасында 1-орын иеленді! Чемпионымыз бен жаттықтырушыларды құттықтаймыз."],
   ];
   document.querySelectorAll(".news-card").forEach((card, index) => {
     const translation = kazakhNews[index];
-    if (!translation) return;
+    if (!translation || card.dataset.sheet) return;
     const [title, date, preview, description] = translation;
     card.dataset.newsTitle = title;
     card.dataset.newsDate = date;
@@ -317,7 +317,7 @@ function enableKazakhLanguage() {
   setText("#map-external", "Яндекс.Карталардан ашу ↗");
 
   setText(".shop-heading .eyebrow", "SANA SHOP");
-  setText(".shop-heading h1", "Sana Sport фирмалық тауарлары");
+  setText(".shop-heading h1", "Sana Sport фирмалық тауарлары");
   setText(".shop-heading p", "Жаттығулар мен күнделікті өмірге арналған киім және аксессуарлар.");
   setTextList(".shop-filter", ["Балалар", "Киім", "Жабдық", "Кәдесыйлар"]);
   setTextList(".shop-group__heading h2", ["Балалар", "Киім", "Жабдық", "Кәдесыйлар"]);
@@ -334,7 +334,7 @@ function enableKazakhLanguage() {
   const shopSizeLabel = document.querySelector(".shop-modal__content label");
   if (shopSizeLabel?.firstChild) shopSizeLabel.firstChild.nodeValue = "Өлшем";
   setText(".shop-order-button", "Тауарға тапсырыс беру");
-  setText(".trainer-modal__content small", "SANA SPORT КОМАНДАСЫ");
+  setText(".trainer-modal__content small", "SANA SPORT КОМАНДАСЫ");
   setText(".trainer-modal__content .button", "Бізбен байланысу");
   setText("#shop-delivery-note", "Жеткізу жоқ — тауарларды тек орталықтың өзінен сатып алуға болады.");
 
@@ -347,7 +347,7 @@ function enableKazakhLanguage() {
     if (submit) submit.textContent = "Өтінім жіберу";
   });
   const kazakhDirectionCards = [
-    ["Футбол", "Командалық ойын, қозғалыс және салауатты әдет.", "Sana Sport-тағы футбол балаларды командалық ойынға баулиды, дағдысын дамытып, белсенді өмір салтын ұната білуге үйретеді."],
+    ["Футбол", "Командалық ойын, қозғалыс және салауатты әдет.", "Sana Sport-тағы футбол балаларды командалық ойынға баулиды, дағдысын дамытып, белсенді өмір салтын ұната білуге үйретеді."],
     ["Волейбол", "Командалық ойын, үйлесім және қарқынды жаттығу.", "Волейбол балалардың үйлесімін дамытып, командада ойнауды үйретеді және жаттығуды қызықты етеді."],
     ["Баскетбол", "Ептілік, жылдамдық және командалық ойын қуанышы.", "Баскетбол жаттығулары дене белсенділігін қызықты ойынмен ұштастырып, балалардың ептілігін арттырады."],
     ["Джиу-джитсу", "Күш, өзін-өзі бақылау және сенімділік.", "Джиу-джитсу дене күшін дамытып, өзін-өзі бақылауға, құрметке және қорғаныс тәсілдеріне үйретеді."],
@@ -375,7 +375,7 @@ function enableKazakhLanguage() {
   ];
   document.querySelectorAll(".direction-card").forEach((card, index) => {
     const translation = kazakhDirectionCards[index];
-    if (!translation) return;
+    if (!translation || card.dataset.sheet) return;
     const [title, preview, description] = translation;
     card.dataset.name = title;
     card.dataset.description = description;
@@ -500,9 +500,9 @@ function initializeFaq(selector) {
 initializeFaq("#faq");
 initializeFaq(".parents-faq");
 const defaultContent = {
-  heroTitle: "Sana Sport —\nСемейный спортивный центр",
+  heroTitle: "Sana Sport —\nСемейный спортивный центр",
   heroDescription:
-    "Более 20 кружков спорта, творчества и образования\nна 10 000 м². Один центр — весь день ребёнка.",
+    "Более 20 кружков спорта, творчества и образования\nна 10 000 м². Один центр — весь день ребёнка.",
   address: "г. Астана, ул. Кажымукана, 5",
   phone: "+7 (747) 094 72 11",
   heroImage: "images/hero-building.png",
@@ -545,17 +545,6 @@ document.querySelectorAll(".topbar .languages a").forEach((languageLink) => {
 
 const mobileMenuLinks = document.createElement("div");
 mobileMenuLinks.className = "mobile-menu__links";
-const aboutLink = document.createElement("a");
-aboutLink.className = "mobile-menu__only";
-aboutLink.href = "/#about";
-aboutLink.textContent = "О нас";
-const tariffsLink = document.createElement("a");
-tariffsLink.className = "mobile-menu__only";
-tariffsLink.href = "/tariffs/";
-tariffsLink.textContent = "Тарифы";
-const parentsLink = nav.querySelector('a[href*="parents"]');
-nav.insertBefore(aboutLink, parentsLink);
-nav.insertBefore(tariffsLink, parentsLink);
 Array.from(nav.querySelectorAll(":scope > a")).forEach((link) => {
   mobileMenuLinks.append(link);
 });
@@ -574,12 +563,18 @@ mobileMenuContact.className = "mobile-menu__contact";
 const topbarPhone = topbar.querySelector('.topbar__right > a[href^="tel:"]');
 if (topbarPhone) {
   const phone = topbarPhone.cloneNode(true);
+  phone.classList.add("mobile-menu__phone");
   phone.removeAttribute("id");
+  phone.setAttribute(
+    "aria-label",
+    `Позвонить по номеру ${phone.textContent.trim()}`,
+  );
   const phoneIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const phoneIconUse = document.createElementNS(
     "http://www.w3.org/2000/svg",
     "use",
   );
+  phoneIcon.classList.add("mobile-menu__phone-icon");
   phoneIcon.setAttribute("aria-hidden", "true");
   phoneIconUse.setAttribute("href", "images/social-icons.svg#phone");
   phoneIcon.append(phoneIconUse);
@@ -591,8 +586,37 @@ topbarSpans.forEach((detail) => {
   row.removeAttribute("id");
   mobileMenuContact.append(row);
 });
-const menuTopbarSocial = topbar.querySelector(".topbar__right .social");
-if (menuTopbarSocial) mobileMenuContact.append(menuTopbarSocial.cloneNode(true));
+const mobileMenuSocial = document.createElement("div");
+mobileMenuSocial.className = "social";
+[
+  {
+    href: "https://wa.me/77000701036",
+    image: "images/whatsapp_mobile.png",
+    label: "Написать в WhatsApp",
+    network: "whatsapp",
+  },
+  {
+    href: "https://www.instagram.com/sanasportkz/",
+    image: "images/instagram_mobile.png",
+    label: "Открыть Instagram Sana Sport",
+    network: "instagram",
+  },
+].forEach(({ href, image, label, network }) => {
+  const link = document.createElement("a");
+  link.className = `social__link social__link--${network}`;
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", label);
+
+  const icon = document.createElement("img");
+  icon.src = image;
+  icon.alt = "";
+  icon.setAttribute("aria-hidden", "true");
+  link.append(icon);
+  mobileMenuSocial.append(link);
+});
+mobileMenuContact.append(mobileMenuSocial);
 
 nav.replaceChildren(
   mobileMenuHeader,
@@ -685,7 +709,10 @@ if (adminForm) {
       "<br>",
     );
     document.querySelector("#hero-description").innerHTML =
-      content.heroDescription.replace(/\n/g, "<br>");
+      content.heroDescription
+        .replace(/(\d) (\d{3})/g, "$1 $2")
+        .replace(/(\d) м²/g, "$1 м²")
+        .replace(/\n/g, " <br>");
     document.querySelector("#site-address").textContent = content.address;
     const phone = document.querySelector("#site-phone");
     phone.textContent = content.phone;
@@ -696,6 +723,9 @@ if (adminForm) {
         ? content.heroImage
         : defaultContent.heroImage;
     document.querySelector(".visual--building img").src = heroImage;
+    if (heroImage !== defaultContent.heroImage) {
+      document.querySelector(".visual--building source")?.remove();
+    }
     const aboutImage = content.aboutImage || defaultContent.aboutImage;
     document.querySelector(".visual--lounge img").src = aboutImage;
   }
@@ -736,9 +766,6 @@ if (adminForm) {
     });
   }
 
-  document
-    .querySelector("#admin-open")
-    ?.addEventListener("click", () => setAdminOpen(true));
   document
     .querySelector("#admin-close")
     .addEventListener("click", () => setAdminOpen(false));
@@ -787,6 +814,10 @@ if (adminForm) {
   applyContent();
 }
 
+// Numbers are files in images/sana shop; anything with a slash is a full path or link (Google Sheets).
+const shopImagePath = (image) =>
+  String(image).includes("/") ? image : `images/sana%20shop/${image}.png`;
+
 function renderShopProducts() {
   const shopGrids = document.querySelectorAll("[data-shop-grid]");
   if (!shopGrids.length) return;
@@ -824,7 +855,7 @@ function renderShopProducts() {
       activeLanguage === "kz" ? card.dataset.descriptionKk : description;
 
     imageContainer.className = "product-image";
-    image.src = `images/sana%20shop/${product.image}.png`;
+    image.src = shopImagePath(product.image);
     image.alt = activeLanguage === "kz" ? product.kk : product.name;
     image.loading = "lazy";
     info.className = "product-info";
@@ -883,6 +914,7 @@ const directionImagesByName = {
 };
 
 directionCards.forEach((card, index) => {
+  if (card.dataset.sheet) return; // cards from Google Sheets carry their own image and price
   card.dataset.image = directionImagesByName[card.dataset.name] ?? card.dataset.image;
   card.dataset.price = directionPriceAmounts[index] ?? "";
 });
@@ -1220,7 +1252,7 @@ productCards.forEach((card) => {
     galleryImages.forEach((imageNumber, index) => {
       const thumbnailButton = document.createElement("button");
       const thumbnailImage = document.createElement("img");
-      const imagePath = `images/sana%20shop/${imageNumber}.png`;
+      const imagePath = shopImagePath(imageNumber);
       thumbnailButton.type = "button";
       thumbnailButton.className = "shop-modal__thumbnail";
       thumbnailButton.setAttribute(
@@ -1609,9 +1641,8 @@ mapSearchButton?.addEventListener("click", () => {
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
-  const mobileViewport = window.matchMedia("(max-width: 700px)");
 
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+  if (prefersReducedMotion) return;
 
   const revealSelector = [
     "main > section:not(.shop-catalog):not(.guests-gallery):not(.hero-shell)",
@@ -1626,71 +1657,53 @@ mapSearchButton?.addEventListener("click", () => {
     ".reminder-grid article",
   ].join(",");
   const revealTargets = document.querySelectorAll(revealSelector);
-  const staggeredSelector = [
-    ".direction-card",
-    ".trainer-grid article",
-    ".product-card",
-    ".news-card",
-    ".parent-article",
-    ".tariff-card",
-    ".rental-option",
-    ".reminder-grid article",
-  ].join(",");
 
   revealTargets.forEach((element) => {
     element.classList.add("reveal-on-scroll");
+  });
 
-    if (element.matches(staggeredSelector)) {
-      const siblings = [...element.parentElement.children];
-      const siblingIndex = siblings.indexOf(element);
-      element.style.setProperty(
-        "--reveal-delay",
-        `${Math.min(siblingIndex, 4) * 70}ms`,
+  let updateScheduled = false;
+  const updateRevealProgress = () => {
+    const startLine = window.innerHeight * 0.9;
+    const revealDistance = window.innerHeight * 0.5;
+
+    revealTargets.forEach((element) => {
+      const distanceFromStart = startLine - element.getBoundingClientRect().top;
+      const progress = Math.min(
+        1,
+        Math.max(0, distanceFromStart / revealDistance),
       );
-    }
-  });
-
-  if (mobileViewport.matches) {
-    revealTargets.forEach((element) => {
-      element.classList.add("is-revealed");
+      element.style.setProperty("--scroll-reveal-progress", progress.toFixed(3));
+      element.style.setProperty(
+        "--scroll-reveal-offset",
+        `${((1 - progress) * 44).toFixed(1)}px`,
+      );
     });
-  }
-
-  mobileViewport.addEventListener("change", (event) => {
-    if (!event.matches) return;
-    revealTargets.forEach((element) => {
-      element.classList.add("is-revealed");
+  };
+  const scheduleRevealUpdate = () => {
+    if (updateScheduled) return;
+    updateScheduled = true;
+    window.requestAnimationFrame(() => {
+      updateScheduled = false;
+      updateRevealProgress();
     });
-  });
+  };
 
-  const observer = new IntersectionObserver(
-    (entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        entry.target.classList.add("is-revealed");
-        currentObserver.unobserve(entry.target);
-      });
-    },
-    {
-      threshold: 0.15,
-      rootMargin: "0px 0px -8% 0px",
-    },
-  );
-
-  revealTargets.forEach((element) => observer.observe(element));
+  window.addEventListener("scroll", scheduleRevealUpdate, { passive: true });
+  window.addEventListener("resize", scheduleRevealUpdate);
+  updateRevealProgress();
 })();
 
-(function setupHeroEntrance() {
+(function setupHeroScroll() {
   const hero = document.querySelector(".hero-shell");
   if (!hero) return;
 
+  const stage = hero.closest(".hero-scroll-stage");
   const background = hero.querySelector(".visual--building img");
+  if (!background) return;
   const texts = [...hero.querySelectorAll('[data-anim="text"]')];
   const cards = [...hero.querySelectorAll(".stat")];
   const hint = hero.querySelector(".hero__scroll-hint");
-  if (!background || !texts.length || !cards.length) return;
-
   const counters = cards
     .map((card) => {
       const element = card.querySelector("[data-count-to]");
@@ -1704,126 +1717,87 @@ mapSearchButton?.addEventListener("click", () => {
       };
     })
     .filter(Boolean);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  const easeInOut = (value) =>
+    value < 0.5
+      ? 4 * value ** 3
+      : 1 - ((-2 * value + 2) ** 3) / 2;
+  const segmentProgress = (progress, start, duration) =>
+    easeInOut(clamp((progress - start) / duration));
   const format = (value) =>
     String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-
-  const showFinalValues = () => {
-    counters.forEach(({ element, target, suffix }) => {
-      element.textContent = `${format(target)}${suffix}`;
-    });
-  };
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    showFinalValues();
-    return;
-  }
-
-  hero.classList.add("hero-motion-ready");
-
-  const count = (element, target, suffix, duration) => {
-    const startTime = performance.now();
-    element.textContent = `0${suffix}`;
-
-    const update = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const easedProgress = 1 - (1 - progress) ** 3;
-      element.textContent = `${format(target * easedProgress)}${suffix}`;
-
-      if (progress < 1) window.requestAnimationFrame(update);
-    };
-
-    window.requestAnimationFrame(update);
-  };
-
-  let hasPlayed = false;
-  const play = () => {
-    if (hasPlayed) return;
-    hasPlayed = true;
-
-    const isMobile = window.matchMedia("(max-width: 700px)").matches;
-    background.animate(
-      isMobile
-        ? [
-            { transform: "translateY(-3%) scale(1.3)", offset: 0 },
-            {
-              transform: "translateY(-2%) scale(1.15)",
-              offset: 0.5,
-              easing: "cubic-bezier(.3,0,.2,1)",
-            },
-            { transform: "translateY(0) scale(1)", offset: 1 },
-          ]
-        : [
-            { transform: "translateY(-8%) scale(1.3)", offset: 0 },
-            {
-              transform: "translateY(0) scale(1.3)",
-              offset: 0.5,
-              easing: "cubic-bezier(.3,0,.2,1)",
-            },
-            { transform: "translateY(0) scale(1)", offset: 1 },
-          ],
-      {
-        duration: 3600,
-        easing: "cubic-bezier(.22,.61,.36,1)",
-        fill: "forwards",
-      },
+  let updateScheduled = false;
+  const updateHeroProgress = () => {
+    const stageTop = stage
+      ? stage.getBoundingClientRect().top + window.scrollY
+      : hero.getBoundingClientRect().top + window.scrollY;
+    const scrollDistance = stage
+      ? Math.max(1, stage.offsetHeight - hero.offsetHeight)
+      : hero.offsetHeight;
+    const progress = clamp((window.scrollY - stageTop) / scrollDistance);
+    const isNarrow = window.matchMedia("(max-width: 760px)").matches;
+    const backgroundStart = isNarrow ? 0.16 : 0.27;
+    const backgroundDuration = isNarrow ? 0.68 : 0.7;
+    const backgroundProgress = easeInOut(
+      clamp((progress - backgroundStart) / backgroundDuration),
     );
+    const isMobile = window.matchMedia("(max-width: 700px)").matches;
+    let backgroundY;
+    let backgroundScale;
+
+    if (backgroundProgress < 0.5) {
+      const segment = easeInOut(backgroundProgress * 2);
+      backgroundY = isMobile ? -3 + segment : -8 + segment * 8;
+      backgroundScale = isMobile ? 1.3 - segment * 0.15 : 1.3;
+    } else {
+      const segment = easeInOut((backgroundProgress - 0.5) * 2);
+      backgroundY = isMobile ? -2 + segment * 2 : 0;
+      backgroundScale = isMobile
+        ? 1.15 - segment * 0.15
+        : 1.3 - segment * 0.3;
+    }
+
+    background.style.opacity = String(
+      segmentProgress(progress, 0, backgroundStart),
+    );
+    background.style.transform =
+      `translateY(${backgroundY}%) scale(${backgroundScale})`;
 
     texts.forEach((element, index) => {
-      element.animate(
-        [
-          { opacity: 0, transform: "translateY(14px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        {
-          duration: 720,
-          delay: 1560 + index * 180,
-          easing: "ease-out",
-          fill: "forwards",
-        },
-      );
+      const start =
+        (isNarrow ? 0.18 : 0.27) + index * (isNarrow ? 0.045 : 0.05);
+      const reveal = segmentProgress(progress, start, isNarrow ? 0.095 : 0.19);
+      element.style.opacity = String(reveal);
+      element.style.translate = `0 ${(1 - reveal) * 14}px`;
     });
 
     counters.forEach(({ card, element, target, suffix }, index) => {
-      const delay = 2760 + index * 540;
-      card.animate(
-        [
-          { opacity: 0, transform: "translateY(40px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        {
-          duration: 720,
-          delay,
-          easing: "cubic-bezier(.22,.61,.36,1)",
-          fill: "forwards",
-        },
-      );
-      window.setTimeout(() => count(element, target, suffix, 1680), delay);
+      const start = 0.4 + index * (isNarrow ? 0.095 : 0.125);
+      const reveal = segmentProgress(progress, start, isNarrow ? 0.06 : 0.1);
+      const count = segmentProgress(progress, start, isNarrow ? 0.22 : 0.15);
+      card.style.opacity = String(reveal);
+      card.style.translate = `0 ${(1 - reveal) * 40}px`;
+      element.textContent = `${format(target * count)}${suffix}`;
     });
 
+    const hintProgress = segmentProgress(progress, 0, isNarrow ? 0.12 : 0.22);
     if (hint) {
-      const hintAnimation = hint.animate(
-        [{ opacity: 1 }, { opacity: 0 }],
-        { duration: 480, delay: 720, easing: "ease-out", fill: "forwards" },
-      );
-      hintAnimation.onfinish = () => {
-        hint.style.visibility = "hidden";
-      };
+      hint.style.opacity = String(1 - hintProgress);
+      hint.style.visibility = hintProgress === 1 ? "hidden" : "visible";
     }
   };
+  const scheduleUpdate = () => {
+    if (updateScheduled) return;
+    updateScheduled = true;
+    window.requestAnimationFrame(() => {
+      updateScheduled = false;
+      updateHeroProgress();
+    });
+  };
 
-  if (!("IntersectionObserver" in window)) {
-    play();
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries, currentObserver) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      currentObserver.disconnect();
-      play();
-    },
-    { threshold: 0.4 },
-  );
-  observer.observe(hero);
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  updateHeroProgress();
 })();
