@@ -1,4 +1,4 @@
-﻿const menuToggle = document.querySelector(".menu-toggle");
+const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 const storageKey = "sana-sport-content";
 
@@ -1733,10 +1733,14 @@ mapSearchButton?.addEventListener("click", () => {
     const revealDistance = window.innerHeight * 0.5;
 
     revealTargets.forEach((element) => {
-      const distanceFromStart = startLine - element.getBoundingClientRect().top;
+      const isFooter = element.matches("footer.footer");
+      const previousOffset = parseFloat(element.style.getPropertyValue("--scroll-reveal-offset"));
+      const top = element.getBoundingClientRect().top - (isFooter ? (Number.isNaN(previousOffset) ? 22 : previousOffset) : 0);
+      const distanceFromStart = (isFooter ? window.innerHeight : startLine) - top;
+      const distance = isFooter ? Math.max(1, Math.min(revealDistance, element.offsetHeight) - 2) : revealDistance;
       const progress = Math.min(
         1,
-        Math.max(0, distanceFromStart / revealDistance),
+        Math.max(0, distanceFromStart / distance),
       );
       element.style.setProperty("--scroll-reveal-progress", progress.toFixed(3));
       element.style.setProperty(
@@ -1759,112 +1763,107 @@ mapSearchButton?.addEventListener("click", () => {
   updateRevealProgress();
 })();
 
-(function setupHeroScroll() {
+(function setupHeroReveal() {
   const hero = document.querySelector(".hero-shell");
-  if (!hero) return;
+  const root = document.documentElement;
+  const releaseGuard = () => {
+    clearTimeout(window.__heroGuard);
+    root.classList.remove("hero-anim");
+  };
+  if (!hero) {
+    releaseGuard();
+    return;
+  }
 
-  const stage = hero.closest(".hero-scroll-stage");
-  const background = hero.querySelector(".visual--building img");
-  if (!background) return;
-  const texts = [...hero.querySelectorAll('[data-anim="text"]')];
-  const cards = [...hero.querySelectorAll(".stat")];
-  const hint = hero.querySelector(".hero__scroll-hint");
-  const counters = cards
-    .map((card) => {
-      const element = card.querySelector("[data-count-to]");
-      if (!element) return null;
-
-      return {
-        card,
-        element,
-        target: Number(element.dataset.countTo),
-        suffix: element.dataset.countSuffix || "",
-      };
-    })
-    .filter(Boolean);
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const clamp = (value) => Math.min(1, Math.max(0, value));
-  const easeInOut = (value) =>
-    value < 0.5
-      ? 4 * value ** 3
-      : 1 - ((-2 * value + 2) ** 3) / 2;
-  const segmentProgress = (progress, start, duration) =>
-    easeInOut(clamp((progress - start) / duration));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const stats = hero.querySelector(".stats");
+  const counters = [...hero.querySelectorAll("[data-count-to]")]
+    .map((element) => ({
+      element,
+      target: Number(element.dataset.countTo),
+      suffix: element.dataset.countSuffix || "",
+      label: element.textContent,
+    }))
+    .filter(({ target }) => Number.isFinite(target));
   const format = (value) =>
-    String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  let updateScheduled = false;
-  const updateHeroProgress = () => {
-    const stageTop = stage
-      ? stage.getBoundingClientRect().top + window.scrollY
-      : hero.getBoundingClientRect().top + window.scrollY;
-    const scrollDistance = stage
-      ? Math.max(1, stage.offsetHeight - hero.offsetHeight)
-      : hero.offsetHeight;
-    const progress = clamp((window.scrollY - stageTop) / scrollDistance);
-    const isNarrow = window.matchMedia("(max-width: 760px)").matches;
-    const backgroundStart = isNarrow ? 0.16 : 0.27;
-    const backgroundDuration = isNarrow ? 0.68 : 0.7;
-    const backgroundProgress = easeInOut(
-      clamp((progress - backgroundStart) / backgroundDuration),
-    );
-    const isMobile = window.matchMedia("(max-width: 700px)").matches;
-    let backgroundY;
-    let backgroundScale;
-
-    if (backgroundProgress < 0.5) {
-      const segment = easeInOut(backgroundProgress * 2);
-      backgroundY = isMobile ? -3 + segment : -8 + segment * 8;
-      backgroundScale = isMobile ? 1.3 - segment * 0.15 : 1.3;
-    } else {
-      const segment = easeInOut((backgroundProgress - 0.5) * 2);
-      backgroundY = isMobile ? -2 + segment * 2 : 0;
-      backgroundScale = isMobile
-        ? 1.15 - segment * 0.15
-        : 1.3 - segment * 0.3;
-    }
-
-    background.style.opacity = String(
-      segmentProgress(progress, 0, backgroundStart),
-    );
-    background.style.transform =
-      `translateY(${backgroundY}%) scale(${backgroundScale})`;
-
-    texts.forEach((element, index) => {
-      const start =
-        (isNarrow ? 0.18 : 0.27) + index * (isNarrow ? 0.045 : 0.05);
-      const reveal = segmentProgress(progress, start, isNarrow ? 0.095 : 0.19);
-      element.style.opacity = String(reveal);
-      element.style.translate = `0 ${(1 - reveal) * 14}px`;
+    String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const render = (progress) => {
+    counters.forEach(({ element, target, suffix }, index) => {
+      const staggered = Math.min(1, Math.max(0, progress * 1.12 - index * 0.03));
+      element.textContent = `${format(target * staggered)}${suffix}`;
     });
+  };
 
-    counters.forEach(({ card, element, target, suffix }, index) => {
-      const start = 0.4 + index * (isNarrow ? 0.095 : 0.125);
-      const reveal = segmentProgress(progress, start, isNarrow ? 0.06 : 0.1);
-      const count = segmentProgress(progress, start, isNarrow ? 0.22 : 0.15);
-      card.style.opacity = String(reveal);
-      card.style.translate = `0 ${(1 - reveal) * 40}px`;
-      element.textContent = `${format(target * count)}${suffix}`;
-    });
-
-    const hintProgress = segmentProgress(progress, 0, isNarrow ? 0.12 : 0.22);
-    if (hint) {
-      hint.style.opacity = String(1 - hintProgress);
-      hint.style.visibility = hintProgress === 1 ? "hidden" : "visible";
-    }
+  let countersStarted = false;
+  let countFrame = 0;
+  let updateFrame = 0;
+  let observer;
+  const animateCounters = () => {
+    if (countersStarted) return;
+    countersStarted = true;
+    observer?.disconnect();
+    const startedAt = performance.now();
+    const tick = (now) => {
+      const raw = Math.min(1, Math.max(0, (now - startedAt) / 2200));
+      render(1 - (1 - raw) ** 2);
+      if (raw < 1) countFrame = requestAnimationFrame(tick);
+    };
+    countFrame = requestAnimationFrame(tick);
+  };
+  const updateBuilding = () => {
+    updateFrame = 0;
+    const height = window.innerHeight;
+    const top = hero.getBoundingClientRect().top;
+    const reveal = Math.min(1, Math.max(0, (height * 0.98 - top) / (height * 0.75)));
+    const progress = Math.min(1, Math.max(0, (height * 0.5 - top) / height));
+    hero.style.setProperty("--building-opacity", reveal.toFixed(3));
+    hero.style.setProperty("--building-scale", (1.18 - progress * 0.18).toFixed(3));
   };
   const scheduleUpdate = () => {
-    if (updateScheduled) return;
-    updateScheduled = true;
-    window.requestAnimationFrame(() => {
-      updateScheduled = false;
-      updateHeroProgress();
-    });
+    if (!updateFrame) updateFrame = requestAnimationFrame(updateBuilding);
+  };
+  const start = () => {
+    if (!("IntersectionObserver" in window)) {
+      releaseGuard();
+      return;
+    }
+    updateBuilding();
+    hero.classList.add("hero-motion-ready");
+    releaseGuard();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    if (!countersStarted && stats && counters.length) {
+      counters.forEach(({ element, label }) => element.setAttribute("aria-label", label));
+      render(0);
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.25)) {
+          animateCounters();
+        }
+      }, { threshold: 0.25 });
+      observer.observe(stats);
+    }
+  };
+  const stop = () => {
+    window.removeEventListener("scroll", scheduleUpdate);
+    window.removeEventListener("resize", scheduleUpdate);
+    observer?.disconnect();
+    cancelAnimationFrame(updateFrame);
+    cancelAnimationFrame(countFrame);
+    updateFrame = 0;
+    if (countersStarted) render(1);
+    else counters.forEach(({ element, label }) => { element.textContent = label; });
+    hero.classList.remove("hero-motion-ready");
+    hero.style.removeProperty("--building-opacity");
+    hero.style.removeProperty("--building-scale");
+    releaseGuard();
   };
 
-  window.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", scheduleUpdate);
-  updateHeroProgress();
+  if (reducedMotion.matches) releaseGuard();
+  else start();
+  reducedMotion.addEventListener?.("change", (event) => {
+    if (event.matches) stop();
+    else start();
+  });
 })();
 
 // Bitrix24 CRM form 460 (same form as sanasportt.bitrix24.site/crm_form_v5jyf): leads go straight to the CRM.
