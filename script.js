@@ -1485,9 +1485,76 @@ function closeNewsModal() {
   closeModal(newsModal);
 }
 
+const newsGallery = document.querySelector("#news-modal-image");
+let newsSlideCount = 0;
+
+function newsSlideIndex() {
+  return Math.round(newsGallery.querySelector(".news-carousel").scrollLeft / newsGallery.clientWidth);
+}
+
+function goToNewsSlide(index) {
+  const track = newsGallery.querySelector(".news-carousel");
+  const target = (index + newsSlideCount) % newsSlideCount;
+  track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+}
+
+// Photo carousel on top of the news window: every photo is shown whole on a blurred copy of itself.
+function renderNewsGallery(images) {
+  newsSlideCount = images.length;
+  const slides = images.map((src) => {
+    const slide = document.createElement("div");
+    slide.className = "news-slide";
+    slide.style.setProperty("--news-slide-bg", `url("${src}")`);
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    slide.append(img);
+    return slide;
+  });
+  const track = document.createElement("div");
+  track.className = "news-carousel";
+  track.append(...slides);
+  newsGallery.replaceChildren(track);
+  if (images.length < 2) return;
+
+  const dots = document.createElement("div");
+  dots.className = "news-carousel__dots";
+  images.forEach((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Фото ${index + 1}`);
+    dot.addEventListener("click", () => goToNewsSlide(index));
+    dots.append(dot);
+  });
+  const arrow = (direction, label) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `news-carousel__arrow news-carousel__arrow--${direction > 0 ? "next" : "prev"}`;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", () => goToNewsSlide(newsSlideIndex() + direction));
+    return button;
+  };
+  const markActive = () => {
+    const active = newsSlideIndex();
+    [...dots.children].forEach((dot, index) => dot.classList.toggle("is-active", index === active));
+  };
+  track.addEventListener("scroll", markActive, { passive: true });
+  newsGallery.append(arrow(-1, "Предыдущее фото"), arrow(1, "Следующее фото"), dots);
+  markActive();
+}
+
+document.addEventListener("keydown", (event) => {
+  if (!newsModal?.classList.contains("is-open") || newsSlideCount < 2) return;
+  if (event.key === "ArrowLeft") goToNewsSlide(newsSlideIndex() - 1);
+  if (event.key === "ArrowRight") goToNewsSlide(newsSlideIndex() + 1);
+});
+
 function openNewsCard(card) {
   const coverImage = card.querySelector(".news-card__image");
   const coverBackground = coverImage ? getComputedStyle(coverImage).backgroundImage : "";
+  const coverUrl = (coverBackground.match(/url\("?(.*?)"?\)/) || [])[1];
+  const images = (card.dataset.newsImages || "").split("\n").filter(Boolean);
+  if (!images.length && (coverUrl || card.dataset.newsImage)) images.push(coverUrl || card.dataset.newsImage);
 
   document.querySelector("#news-modal-date").textContent =
     card.dataset.newsDate;
@@ -1495,10 +1562,8 @@ function openNewsCard(card) {
     card.dataset.newsTitle;
   document.querySelector("#news-modal-text").textContent =
     card.dataset.newsText;
-  document.querySelector("#news-modal-image").style.backgroundImage =
-    coverBackground && coverBackground !== "none"
-      ? coverBackground
-      : `url("${card.dataset.newsImage}")`;
+  renderNewsGallery(images);
+  newsModal.querySelector(".news-modal__content").scrollTop = 0;
   openModal(newsModal);
 }
 
@@ -1800,4 +1865,35 @@ mapSearchButton?.addEventListener("click", () => {
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
   updateHeroProgress();
+})();
+
+// Bitrix24 CRM form 460 (same form as sanasportt.bitrix24.site/crm_form_v5jyf): leads go straight to the CRM.
+// After 8 s without activity the form is embedded in "auto" mode: Bitrix shows it as a centred popup after the delay
+// set in the form settings (5 s now), so ~13 s in total. Once per browser session, never over another open window.
+(() => {
+  const IDLE_MS = 8000;
+  const SHOWN_KEY = "sanaLeadPopupShown";
+  if (sessionStorage.getItem(SHOWN_KEY)) return;
+
+  const events = ["pointermove", "pointerdown", "keydown", "scroll", "touchstart", "wheel"];
+  let timer;
+  const restart = () => {
+    clearTimeout(timer);
+    timer = setTimeout(show, IDLE_MS);
+  };
+  function show() {
+    if (document.querySelector(".is-open")) return restart(); // a modal or the menu is open: wait for the next idle period
+    events.forEach((name) => window.removeEventListener(name, restart));
+    sessionStorage.setItem(SHOWN_KEY, "1");
+    const loader = document.createElement("script");
+    loader.dataset.b24Form = "auto/460/432gq6";
+    loader.dataset.skipMoving = "true";
+    loader.textContent =
+      "(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);" +
+      "var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})" +
+      "(window,document,'https://cdn-ru.bitrix24.kz/b28031720/crm/form/loader_460.js');";
+    document.body.append(loader);
+  }
+  events.forEach((name) => window.addEventListener(name, restart, { passive: true }));
+  restart();
 })();

@@ -116,14 +116,18 @@ const renderers = {
   news: {
     present: () => document.querySelector(".news-card"),
     render(rows) {
-      const cards = rows.filter((row) => row["заголовок"]).map((row) => {
+      // Newest first by date, so a news item added anywhere in the sheet shows up at the top.
+      const dated = rows.filter((row) => row["заголовок"]).map((row) => ({ row, date: newsDate(row["дата"]) || "" }));
+      dated.sort((a, b) => b.date.localeCompare(a.date));
+      const cards = dated.map(({ row }) => {
         const title = localized(row, "заголовок");
         const text = localized(row, "текст");
         const date = newsDate(row["дата"]);
-        const image = imageUrl(row["фото"]);
+        const images = imageList(row["фото"] || "");
+        const image = images[0] || "";
         return el("article", {
           class: "news-card",
-          dataset: { sheet: "1", newsTitle: title, newsDate: date, newsImage: image, newsText: text },
+          dataset: { sheet: "1", newsTitle: title, newsDate: date, newsImage: image, newsImages: images.join("\n"), newsText: text },
         },
           el("div", { class: "news-card__image", style: `background-image: url("${image}")` }),
           el("div", { class: "news-card__body" },

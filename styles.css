@@ -1067,12 +1067,12 @@ main > iframe {
 .trainer-photo {
   display: block;
   width: 100%;
-  height: 245px;
+  height: 320px;
   object-fit: cover;
   object-position: center;
 }
 .trainer-grid .trainer-photo {
-  object-position: center;
+  object-position: center 30%; /* portraits: keep the head, crop the bottom */
 }
 .trainer-grid article:hover {
   transform: translateY(-3px);
@@ -1090,11 +1090,11 @@ main > iframe {
   padding: 0 20px;
 }
 .trainer-grid h3 {
-  font-size: 14px;
+  font-size: 20px;
   padding-top: 18px;
 }
 .trainer-grid p {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--muted);
   padding-top: 5px;
   padding-bottom: 20px;
@@ -1121,7 +1121,7 @@ main > iframe {
   display: grid;
   grid-template-columns: minmax(360px, 40%) minmax(0, 1fr);
   width: min(1240px, 100%);
-  height: min(450px, calc(100vh - 32px));
+  height: min(600px, calc(100vh - 32px));
   max-height: calc(100vh - 32px);
   overflow: hidden;
   border-radius: 22px;
@@ -3598,10 +3598,15 @@ main > iframe {
   line-height: 1.35;
 }
 .news-card p {
+  display: -webkit-box;
   margin: 0;
+  overflow: hidden;
   color: #777;
   font-size: 11px;
   line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; /* preview only, the full text is in the news window */
+  line-clamp: 3;
 }
 .news-read {
   align-self: flex-start;
@@ -3641,20 +3646,112 @@ main > iframe {
 .news-modal__dialog {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: min(850px, 100%);
+  grid-template-rows: auto minmax(0, 1fr); /* photos on top, text below scrolls on its own */
+  width: min(760px, 100%);
+  max-height: min(90dvh, 960px);
   overflow: hidden;
   border-radius: 22px;
   background: #fff;
 }
 .news-modal__image {
-  min-height: 430px;
-  background-position: center;
-  background-size: cover;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 55dvh;
+  overflow: hidden;
+  background: #1d1d1d;
+}
+.news-carousel {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.news-carousel::-webkit-scrollbar {
+  display: none;
+}
+.news-slide {
+  position: relative;
+  display: grid;
+  flex: 0 0 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.news-slide::before {
+  /* blurred copy of the photo fills the empty sides, the photo itself is never cropped */
+  content: "";
+  position: absolute;
+  inset: -30px;
+  background: var(--news-slide-bg) center / cover no-repeat;
+  filter: blur(24px) brightness(0.75);
+}
+.news-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.news-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  margin-top: -21px;
+  border: 0;
+  border-radius: 50%;
+  background: #fffd;
+  box-shadow: 0 4px 14px #0003;
+  cursor: pointer;
+}
+.news-carousel__arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 10px;
+  height: 10px;
+  border: solid #222;
+  border-width: 0 2px 2px 0;
+  transform: translateX(-2px) rotate(-45deg);
+}
+.news-carousel__arrow--prev {
+  left: 14px;
+}
+.news-carousel__arrow--prev::before {
+  transform: translateX(2px) rotate(135deg);
+}
+.news-carousel__arrow--next {
+  right: 14px;
+}
+.news-carousel__dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  transform: translateX(-50%);
+}
+.news-carousel__dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff8;
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+.news-carousel__dots button.is-active {
+  width: 22px;
+  border-radius: 4px;
+  background: #fff;
 }
 .news-modal__content {
-  padding: 42px 36px;
+  padding: 28px 36px 32px;
   position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .news-modal__content h2 {
   margin: 14px 0;
@@ -3719,16 +3816,11 @@ main > iframe {
   .news-page .footer {
     border-radius: 28px 28px 0 0;
   }
-  .news-modal__dialog {
-    grid-template-columns: 1fr;
-    max-height: 90vh;
-    overflow: auto;
-  }
-  .news-modal__image {
-    min-height: 220px;
-  }
   .news-modal__content {
-    padding: 28px 24px 24px;
+    padding: 22px 22px 24px;
+  }
+  .news-carousel__arrow {
+    display: none; /* swipe on touch screens */
   }
   .news-modal__content h2 {
     font-size: 24px;
