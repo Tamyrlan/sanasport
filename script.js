@@ -521,6 +521,8 @@ const mobileMenuHeader = document.createElement("div");
 mobileMenuHeader.className = "mobile-menu__header";
 const mobileMenuLogo = document.querySelector(".header .logo").cloneNode(true);
 mobileMenuLogo.classList.add("mobile-menu__logo");
+// The menu panel is dark, so it gets the white-lettered logo (the same file as in the footer).
+mobileMenuLogo.querySelector("img")?.setAttribute("src", "images/Group 102.png");
 const mobileMenuClose = document.createElement("button");
 mobileMenuClose.className = "mobile-menu__close";
 mobileMenuClose.type = "button";
@@ -704,10 +706,13 @@ if (adminForm) {
   };
 
   function applyContent() {
-    document.querySelector("#hero-title").innerHTML = content.heroTitle.replace(
-      /\n/g,
-      "<br>",
-    );
+    // The last line goes in its own span so CSS can keep it on one line.
+    const titleLines = content.heroTitle.split("\n");
+    const lastTitleLine = titleLines.pop();
+    document.querySelector("#hero-title").innerHTML = [
+      ...titleLines,
+      `<span class="hero-title-line">${lastTitleLine}</span>`,
+    ].join(" <br>"); // the space keeps the words apart where the <br> is hidden (phones)
     document.querySelector("#hero-description").innerHTML =
       content.heroDescription
         .replace(/(\d) (\d{3})/g, "$1 $2")
@@ -1618,7 +1623,7 @@ function closeParentModal() {
 }
 
 parentArticles.forEach((article) => {
-  article.querySelector(".parent-more").addEventListener("click", () => {
+  article.addEventListener("click", () => {
     document.querySelector("#parent-modal-title").textContent =
       article.dataset.parentTitle;
     document.querySelector("#parent-modal-text").textContent =
@@ -1793,15 +1798,49 @@ mapSearchButton?.addEventListener("click", () => {
     easeInOut(clamp((progress - start) / duration));
   const format = (value) =>
     String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+  // Phones (<=760px): no scroll scene, the hero plays once by itself when it comes into view.
+  // CSS animations do the motion (.hero-shell.is-playing in styles.css) so it stays smooth on phones;
+  // only the counters are counted here. Card delays below match the CSS ones.
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    const CARD_DELAY_MS = 1600;
+    const CARD_STAGGER_MS = 150;
+    const COUNT_MS = 1800;
+    texts.forEach((element, index) => element.style.setProperty("--i", index));
+    cards.forEach((card, index) => card.style.setProperty("--i", index));
+    counters.forEach(({ element, suffix }) => { element.textContent = `0${suffix}`; });
+    hero.classList.add("is-autoplay");
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      hero.classList.add("is-playing");
+      const startedAt = performance.now();
+      const count = (now) => {
+        let running = false;
+        counters.forEach(({ card, element, target, suffix }) => {
+          const delay = CARD_DELAY_MS + cards.indexOf(card) * CARD_STAGGER_MS;
+          const t = clamp((now - startedAt - delay) / COUNT_MS);
+          element.textContent = `${format(target * (1 - (1 - t) ** 3))}${suffix}`;
+          if (t < 1) running = true;
+        });
+        if (running) window.requestAnimationFrame(count);
+      };
+      window.requestAnimationFrame(count);
+    }, { threshold: 0.2 }).observe(hero);
+    return;
+  }
+
   let updateScheduled = false;
-  const updateHeroProgress = () => {
+  const scrollProgress = () => {
     const stageTop = stage
       ? stage.getBoundingClientRect().top + window.scrollY
       : hero.getBoundingClientRect().top + window.scrollY;
     const scrollDistance = stage
       ? Math.max(1, stage.offsetHeight - hero.offsetHeight)
       : hero.offsetHeight;
-    const progress = clamp((window.scrollY - stageTop) / scrollDistance);
+    return clamp((window.scrollY - stageTop) / scrollDistance);
+  };
+  const renderHero = (progress) => {
     const isNarrow = window.matchMedia("(max-width: 760px)").matches;
     const backgroundStart = isNarrow ? 0.16 : 0.27;
     const backgroundDuration = isNarrow ? 0.68 : 0.7;
@@ -1839,7 +1878,7 @@ mapSearchButton?.addEventListener("click", () => {
     });
 
     counters.forEach(({ card, element, target, suffix }, index) => {
-      const start = 0.4 + index * (isNarrow ? 0.095 : 0.125);
+      const start = 0.4 + index * (isNarrow ? 0.095 : 0.11); // last counter must finish by progress 1
       const reveal = segmentProgress(progress, start, isNarrow ? 0.06 : 0.1);
       const count = segmentProgress(progress, start, isNarrow ? 0.22 : 0.15);
       card.style.opacity = String(reveal);
@@ -1853,18 +1892,26 @@ mapSearchButton?.addEventListener("click", () => {
       hint.style.visibility = hintProgress === 1 ? "hidden" : "visible";
     }
   };
+  // The animation eases towards the scroll position over a few frames instead of jumping with it,
+  // so mouse-wheel steps (~100px each) play as one smooth motion.
+  let shownProgress = scrollProgress();
+  const tick = () => {
+    const target = scrollProgress();
+    shownProgress += (target - shownProgress) * 0.16;
+    if (Math.abs(target - shownProgress) < 0.0004) shownProgress = target;
+    renderHero(shownProgress);
+    if (shownProgress === target) updateScheduled = false;
+    else window.requestAnimationFrame(tick);
+  };
   const scheduleUpdate = () => {
     if (updateScheduled) return;
     updateScheduled = true;
-    window.requestAnimationFrame(() => {
-      updateScheduled = false;
-      updateHeroProgress();
-    });
+    window.requestAnimationFrame(tick);
   };
 
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
-  updateHeroProgress();
+  renderHero(shownProgress);
 })();
 
 // Bitrix24 CRM form 460 (same form as sanasportt.bitrix24.site/crm_form_v5jyf): leads go straight to the CRM.

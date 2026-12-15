@@ -7,9 +7,13 @@ const SHEET_CSV = {
   products: "https://docs.google.com/spreadsheets/d/16t577qIlZib3a3OO7uyJpv3gOMagGuwgZDtYZsqIpis/gviz/tq?tqx=out:csv&gid=2012553924",
   guests: "https://docs.google.com/spreadsheets/d/16t577qIlZib3a3OO7uyJpv3gOMagGuwgZDtYZsqIpis/gviz/tq?tqx=out:csv&gid=851306290",
   directions: "https://docs.google.com/spreadsheets/d/16t577qIlZib3a3OO7uyJpv3gOMagGuwgZDtYZsqIpis/gviz/tq?tqx=out:csv&gid=1248880565",
+  // Лист «Промо» (плитки под шапкой на главной). Пусто = на сайте остаются плитки из кода.
+  promos: "",
 };
 
 const SHEET_TIMEOUT_MS = 6000;
+// Shown when the "Фото" cell of a news item or a direction is empty, so the photo block is never blank.
+const FALLBACK_PHOTO = "images/parent1.jpg";
 const sheetLanguage = new URLSearchParams(location.search).get("lang") === "kz" ? "kz" : "ru";
 
 function parseCsv(text) {
@@ -93,6 +97,26 @@ const categoryCodes = (value, map) =>
   value.toLowerCase().split(/[,;/]+|\sи\s/).map((part) => map[part.trim()]).filter(Boolean);
 
 const renderers = {
+  promos: {
+    present: () => document.querySelector(".promo"),
+    render(rows) {
+      const cards = rows.filter((row) => row["фото"]).map((row) => {
+        const title = localized(row, "заголовок") || "";
+        // Only plain colours (#963aff, navy) are accepted, so a typo cannot break the page style.
+        const color = /^(#[0-9a-f]{3,8}|[a-z]+)$/i.test(row["цвет фона"]) ? row["цвет фона"] : "";
+        const link = row["ссылка"];
+        const strong = el("strong", {}, ...title.split("\n").flatMap((line, i) => (i ? [el("br"), line] : [line])));
+        const props = {
+          class: color ? "promo promo--color" : "promo",
+          style: `background-image: url("${imageUrl(row["фото"])}");${color ? ` background-color: ${color};` : ""}`,
+          "aria-label": title.replace(/\n/g, " "),
+        };
+        if (link) Object.assign(props, { href: link }, /^https?:/.test(link) ? { target: "_blank", rel: "noopener noreferrer" } : {});
+        return el(link ? "a" : "div", props, el("div", { class: "promo__label" }, strong));
+      });
+      replaceCards(".promo", cards);
+    },
+  },
   trainers: {
     present: () => document.querySelector(".trainer-grid article"),
     render(rows) {
@@ -124,7 +148,8 @@ const renderers = {
         const text = localized(row, "текст");
         const date = newsDate(row["дата"]);
         const images = imageList(row["фото"] || "");
-        const image = images[0] || "";
+        if (!images.length) images.push(FALLBACK_PHOTO);
+        const image = images[0];
         return el("article", {
           class: "news-card",
           dataset: { sheet: "1", newsTitle: title, newsDate: date, newsImage: image, newsImages: images.join("\n"), newsText: text },
@@ -141,7 +166,7 @@ const renderers = {
     present: () => document.querySelector(".direction-card"),
     render(rows) {
       const cards = rows.filter((row) => row["название"]).map((row) => {
-        const image = imageUrl(row["фото"]);
+        const image = row["фото"] ? imageUrl(row["фото"]) : FALLBACK_PHOTO;
         return el("article", {
           class: "direction-card",
           dataset: {
